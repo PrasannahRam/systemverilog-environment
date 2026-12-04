@@ -94,10 +94,6 @@ wave:
 rtl:
 	mkdir -p $(RTL_DIR)
 	yosys -m slang -p "read_slang src/$(FILE).sv; hierarchy -top $(FILE); proc; opt; show -format dot -viewer none -prefix $(RTL_DIR)/$(FILE)"
-# 	          hierarchy -top $(FILE); \
-# 	          proc; \
-# 	          opt; \
-# 	          show -format dot -viewer none -prefix $(RTL_DIR)/$(FILE)"
 	dot -Tsvg $(RTL_DIR)/$(FILE).dot -o $(RTL_DIR)/$(FILE).svg
 	xdot $(RTL_DIR)/$(FILE).dot
 
