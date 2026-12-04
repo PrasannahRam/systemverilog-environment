@@ -120,7 +120,7 @@ Note: The current RTL target reads only src/counter.sv and assumes the design mo
 
 ### Docker
 
-The `Dockerfile` starts from Ubuntu 24.04 and installs the tools with the distribution package manager. Docker keeps the host setup small and makes the command-line tool versions consistent for contributors using the same image. The project directory is bind-mounted into the container, so generated files and source edits remain available in the checkout. The container runs as the host user's numeric UID/GID to avoid creating root-owned project files.
+The `Dockerfile` starts from Ubuntu 24.04, installs Verilator, GTKWave, Graphviz, and xdot via `apt`, and builds Yosys alongside the `yosys-slang` plugin from source. Docker keeps the host setup small and makes tool versions consistent across machines. The project directory is bind-mounted into the container, so generated files and source edits remain available in the checkout. The container runs as the host user's numeric UID/GID to avoid creating root-owned project files.
 
 The Makefile passes display sockets and environment variables to support GUI tools. It has separate handling for WSLg and native Linux X11/XWayland. If your desktop differs, inspect `GUI_ENV`, `GUI_MOUNT`, `X11_MOUNT`, and `XAUTH_MOUNT` in the Makefile.
 
@@ -132,16 +132,16 @@ Verilator compiles SystemVerilog into a native executable. The Makefile enables 
 
 Testbenches record value changes to `waveform.vcd`. GTKWave reads that file and lets you inspect signal values over simulation time. Because the filename is shared, run one example at a time and close GTKWave before replacing the waveform with another run.
 
-### Yosys, Graphviz, and xdot
+### Yosys (`slang`), Graphviz, and xdot
 
-The `rtl` target runs Yosys through a basic synthesis-oriented sequence (`read_verilog -sv`, `hierarchy`, `proc`, and `opt`). Yosys writes a DOT graph, Graphviz converts it to SVG, and xdot opens the graph interactively. This target reads `src/<name>.sv` directly; if a design depends on other RTL modules, update the Yosys command in the Makefile to read those files too.
+The `rtl` target invokes Yosys with the `slang` frontend (`yosys -m slang` using `read_slang`, `hierarchy`, `proc`, and `opt`). Yosys writes a DOT graph, Graphviz converts it to SVG, and xdot opens the graph interactively. This target reads `src/<name>.sv` directly; if a design depends on other RTL modules, update the Yosys command in the Makefile to read those files too.
 
 ## Extending the setup
 
-When adding or changing a tool, update the `apt-get install` list in `Dockerfile` and rebuild with `make build`. When adding a design, keep its RTL, testbench, and file list together under the naming convention above. For more advanced flows, the Makefile is the place to change compiler flags, top-module selection, waveform naming, or Yosys steps. Keep this README's examples and file table in sync with those changes.
+When adding or changing a tool, update the `Dockerfile` and rebuild with `make build`. When adding a design, keep its RTL, testbench, and file list together under the naming convention above. For more advanced flows, the Makefile is the place to change compiler flags, top-module selection, waveform naming, or Yosys steps. Keep this README's examples and file table in sync with those changes.
 
 ## Notes
 
 - The examples illustrate constructs and workflows; review and expand their checks before relying on them for hardware verification.
 - `make wave` enables Verilator assertions. `make sim` currently uses the flags in `VFLAGS` without adding `--assert`.
-- Yosys supports a subset of SystemVerilog. More advanced language features may require code changes or a different synthesis tool.
+- Using the `yosys-slang` frontend enables IEEE 1800 SystemVerilog syntax (including multi-dimensional array parameters), though designs must still use synthesizable RTL constructs.
