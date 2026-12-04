@@ -1,1 +1,2 @@
-src/fir
+src/fir.sv
+tb/fir_tb.sv

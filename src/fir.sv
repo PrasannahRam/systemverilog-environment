@@ -2,9 +2,7 @@ module fir #(
     parameter int N = 5,
     parameter int X_W = 8,
     parameter int K_W = 4,
-    parameter logic [(N+1)*K_W-1:0] K = {
-        4'sd6, 4'sd5, 4'sd4, 4'sd3, 4'sd2, 4'sd1
-    },
+    parameter logic [X_W-1:0] K [N+1] = {1,2,3,4,5,6}, 
     localparam int W_Y = X_W + K_W + $clog2(N+1)
 ) (
     input  logic clk,
@@ -26,7 +24,7 @@ module fir #(
     always_comb begin
         y = '0;
         for (int i = 0; i <= N; i++) begin
-            y += z[i] * $signed(K[i*K_W +: K_W]);
+            y += z[i] * $signed(K[i]);
         end
     end
 
