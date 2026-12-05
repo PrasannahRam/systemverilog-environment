@@ -4,7 +4,7 @@ module fir_tb;
     localparam X_W=8,K_W=3,N=3;
     localparam Y_W = X_W + K_W + $clog2(N+1);
 
-    localparam logic [X_W-1:0] K [N+1] = {1,2,3,4} ;
+    localparam logic signed [K_W-1:0] K [N+1] = '{-2,-1,0,1} ;
 
     logic clk,rstn;
     localparam CLOCK_PERIOD = 10;
@@ -46,8 +46,9 @@ module fir_tb;
         zq.pop_back();
 
         y_exp = 0;
-        foreach (zq[i])
-        y_exp += zq[i]*K[i];
+        foreach (zq[i]) begin
+                y_exp += int'(zq[i]) * int'(K[i]);
+            end
 
         assert (y==y_exp) begin
         $display("OK: y:%d", y);
