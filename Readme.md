@@ -52,7 +52,7 @@ Install Docker Engine or Docker Desktop and GNU Make for your operating system. 
 2. **Add Docker's official repository and install Docker Engine:**
    ```sh
    sudo install -m 0755 -d /etc/apt/keyrings
-   sudo curl -fsSL [https://download.docker.com/linux/ubuntu/gpg](https://download.docker.com/linux/ubuntu/gpg) -o /etc/apt/keyrings/docker.asc
+   sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
    sudo chmod a+r /etc/apt/keyrings/docker.asc
 
    echo \
@@ -84,7 +84,7 @@ Install Docker Engine or Docker Desktop and GNU Make for your operating system. 
 Clone this repository, build the Docker image, and install the `sv-env` command:
 
 ```sh
-git clone [https://github.com/PrasannahRam/systemverilog-environment](https://github.com/PrasannahRam/systemverilog-environment)
+git clone https://github.com/PrasannahRam/systemverilog-environment
 cd systemverilog-environment
 make build
 make install
@@ -99,7 +99,7 @@ Go to any project directory, enter the container, and initialize the folder stru
 
 ```sh
 cd /path/to/your-project
-sv-env enter
+sv-env 
 make init
 ```
 
